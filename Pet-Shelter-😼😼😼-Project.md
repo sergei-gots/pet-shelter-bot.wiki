@@ -3,8 +3,8 @@
 **Участники:**
 
 * Anton Tsarev;
-* Valery Zavolsky.
 * Segei Gots;
+* Valery Zavolsky.
 
 **Цель проекта:**
 
