@@ -1,3 +1,5 @@
+Учебный проект курса SkyPro Java INT - Team 1.
+
 **Участники:**
 * Segei Gots;
 * Anton Tsarev;
