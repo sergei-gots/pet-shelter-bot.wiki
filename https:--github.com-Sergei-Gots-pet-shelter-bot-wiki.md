@@ -1,5 +1,3 @@
-# Учебный проект «Pet Shelter 😼😼😼 Project»
-
 **Участники:**
 * Segei Gots;
 * Anton Tsarev;
