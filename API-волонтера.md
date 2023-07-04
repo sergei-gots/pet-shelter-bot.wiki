@@ -18,24 +18,58 @@ API, предоставляемое сотрудникам шелтера в п�
 
 
 ### POST /add
-Добавляет кота в БД
+```java
+@ApiResponse(
+    description="Добавляет кота в БД. Показывает сохраненные значения из БД и сообщает,
+        что данные о коте сохранены или не сохранены."
+)
+@Parameter(description="Кот") Cat cat
+```
 
 ### GET /list
-Возвращает список всех котов, находящихся в приюте или на адоптации.
+```java
+@ApiResponse(
+    description="Возвращает страницу из списка всех котов, находящихся в приюте, 
+        адоптируемых или находящихся в адоптации"
+)
+@Parameter(description="номер страницы") int page
+@Parameter(description="количество записей на странице") int size
+```
 
 ### PUT /setAdopter
-Назначение кота адоптеру
+```java
+@ApiResponse(
+    description="Назначение кота адоптеру: 
+    устанавливается значение полей кота Cats.adopter и Cats.adoptaitionDate"
+)
+@Parameter(description="идентификатор кота"))  long catId
+@Parameter(description="идентификатор чата адоптера"") long adopterChatId
+```
 
 ### PUT /prolongTrial14
-Продлевает пробный период адоптации  на 14 дней
+```java
+@ApiResponse(
+    description="Продлевает пробный период адоптации  на 14 дней"
+)
+@Parameter(description="идентификатор кота"))  long catId
+```
 
 ### PUT /prolongTrial30
-Продлевает пробный период адоптации  на 30 дней
+```java
+@ApiResponse(
+    description="Продлевает пробный период адоптации  на 30 дней"
+)
+@Parameter(description="идентификатор кота"))  long catId
+```
 
 ### PUT /cancelTrial
-Отменяет пробный период: это значит, что пробный период не пройден,
-и животное возвращают в приют.
-
+```java
+@ApiResponse(
+    description="Отменяет пробный период: это значит, что пробный период не пройден,
+и животное возвращают в приют"
+)
+@Parameter(description="идентификатор кота"))  long catId
+```
 ## /reports
 API консоли по работе с ежедневными отчётами адоптеров
 
