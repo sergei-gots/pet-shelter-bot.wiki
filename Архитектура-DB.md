@@ -73,9 +73,9 @@ table **reports**
 | receiving_time    |TIMESTAMP| | дата-время получения отчёта|
 | photo_thumbnail   |BLOB|  | photo preview |
 | photo_file        |VARCHAR|  | filename of the full-size photo |
-| diet          |VARCHAR|   | | Рацион животного|
-| accommodation |VARCHAR|   | | Общее самочувствие и привыкание к новому месту
-| behaviour     |VARCHAR|   | | Изменение в поведении: отказ от старых привычек, приобретение новых
+| diet          |VARCHAR|   | Рацион животного|
+| accommodation |VARCHAR|   | Общее самочувствие и привыкание к новому месту |
+| behaviour     |VARCHAR|   | Изменение в поведении: отказ от старых привычек, приобретение новых |
 
 <br><br><br>
 # Volunteers - and - Adopters
