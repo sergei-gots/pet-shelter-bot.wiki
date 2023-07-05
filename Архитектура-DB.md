@@ -50,8 +50,27 @@ table **cat_adopters**
 
 | Name  | Type | Description | 
 |-------|------|-------------|
-| cat_id   |BIGINT|  PRIMARY KEY : одно животное может быть только у одного адоптера            |
-| cat_adopter_id|BIGINT| NOT NULL|
+| cat_id   |BIGINT|  pets.id | PRIMARY KEY : конкретный кот может находиться только у одного адоптера            |
+| cat_adopter_id|BIGINT| cat_adopters.chat_id | NOT NULL|
+
+<br>
+
+### @Entity DogAdopter 
+    extends AbstractAdopter
+table **dog_adopters**
+Таблица адоптеров собак. 
+<br> Сущность не содержит дополнительных полей к имеющимся в сущности AbstractAdopter.
+
+
+### table **dogs_dog_adopters** 
+Таблица собак и их адоптеров. 
+<br>(скорее всего) Не предполагает наличие @Entity 
+
+| Name  | Type | Reference to | Description | 
+|-------|------|-------------|-------------|
+| dog_id   |BIGINT|  pets.id | PRIMARY KEY : конкретная собака может находиться только у одного адоптера            |
+| dog_adopter_id|BIGINT| dog_adopters.chat_id | NOT NULL|
+
 
 
 
