@@ -1,3 +1,9 @@
+- статус документа: формируется
+- открытый вопрос: хранение учетных записей волонтёров
+- добавить - таблицу сообщений пользователю
+
+
+
 # Базовые Параметры
 - Используемая СУБД  - **PostgresQL**
 - Имя базы данных - **pet_shelter_bot**
@@ -17,6 +23,7 @@ table **pets**
 |  id   |BIGINT|             |
 |species|TINYINT| enum {CAT, DOG}|
 |name|VARCHAR| |
+|avatar|BLOB|a small size image
 |disabled|BOOLEAN| true if the pet is with some kind of disabilities|
 |adoption_date|DATE|  Date of adoption* could have the next values:
 
@@ -25,10 +32,10 @@ table **pets**
     * in the future  when the pet is on trial;
     * in the past when the pet is successfully adopted 
 
-## @MappedSuperClass AbstractAdopter
+## @Entity AbstractAdopter
 прото-сущность для адоптера.
 <br>Исходя из того, что адоптеры для каждого из видов домашних животных хранятся
-в отдельной таблице, в нашем проекте есть таблицы **cat_adopters** и **dog_adopters** 
+в отдельной таблицы, в нашем проекте есть таблицы **cat_adopters** и **dog_adopters** 
 
 | Name  | Type | Description | 
 |-------|------|-------------|
@@ -42,37 +49,33 @@ table **pets**
 table **cat_adopters**
 Таблица адоптеров котов. 
 <br> Сущность не содержит дополнительных полей к имеющимся в сущности AbstractAdopter.
-
+<br>
 
 ### table **cats_cat_adopters** 
 Таблица котов и их адоптеров. 
 <br>(скорее всего) Не предполагает наличие @Entity 
 
-| Name  | Type | Description | 
-|-------|------|-------------|
-| cat_id   |BIGINT|  pets.id | PRIMARY KEY : конкретный кот может находиться только у одного адоптера            |
-| cat_adopter_id|BIGINT| cat_adopters.chat_id | NOT NULL|
-
+| Name  | Type | Reference to | Description | 
+|-------|------|-------------|-------------|
+| cat_id   |BIGINT|  pets.id |PRIMARY KEY : одно животное может быть только у одного адоптера            |
+| cat_adopter_id|BIGINT| cat_adopters.chat_id| NOT NULL|
 <br>
 
-### @Entity DogAdopter 
-    extends AbstractAdopter
-table **dog_adopters**
-Таблица адоптеров собак. 
-<br> Сущность не содержит дополнительных полей к имеющимся в сущности AbstractAdopter.
+## @Entity Report
+table **reports**
+Таблица отчетов пользователей
 
-
-### table **dogs_dog_adopters** 
-Таблица собак и их адоптеров. 
-<br>(скорее всего) Не предполагает наличие @Entity 
 
 | Name  | Type | Reference to | Description | 
 |-------|------|-------------|-------------|
-| dog_id   |BIGINT|  pets.id | PRIMARY KEY : конкретная собака может находиться только у одного адоптера            |
-| dog_adopter_id|BIGINT| dog_adopters.chat_id | NOT NULL|
-
-
-
+|  id               |BIGINT|      |       | 
+| pet_id            |BIGINT|  pets.id | |
+| receiving_time    |TIMESTAMP| | дата-время получения отчёта|
+| photo_thumbnail   |BLOB|  | photo preview |
+| photo_file        |VARCHAR|  | filename of the full-size photo |
+| diet          |VARCHAR|   | | Рацион животного|
+| accommodation |VARCHAR|   | | Общее самочувствие и привыкание к новому месту
+| behaviour     |VARCHAR|   | | Изменение в поведении: отказ от старых привычек, приобретение новых
 
 <br><br><br>
 # Volunteers - and - Adopters
