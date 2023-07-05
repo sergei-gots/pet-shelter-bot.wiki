@@ -2,6 +2,10 @@
 - Используемая СУБД  - **PostgresQL**
 - Имя базы данных - **pet_shelter_bot**
 
+## Справочные материалы
+
+[Liquibase type mapping](https://dba-presents.com/liquibase/216-liquibase-3-6-x-data-types-mapping-table)
+
 # Таблицы и Отношения
 
 ## @Entity Pet
