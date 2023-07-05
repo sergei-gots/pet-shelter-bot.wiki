@@ -18,8 +18,24 @@ table **pets**
 |species|TINYINT| enum {CAT, DOG}|
 |name|VARCHAR| |
 |disabled|BOOLEAN| true if the pet is with some kind of disabilities|
+|adoption_date|DATE|  Date of adoption* could have the next values:
 
-## CaPet
+* **Date of adoption** could have the next values:
+    * null           when the pet is in shelter or volunteer decided to cancel adopting trial;
+    * in the future  when the pet is on trial;
+    * in the past when the pet is successfully adopted 
+
+## @Entity Adopter
+@MappedSuperClass
+Таблица животных
+
+| Name  | Type | Description | 
+|-------|------|-------------|
+|  chat_id   |BIGINT| Adopters are identified by their telegram chat id which is unique and persistent for a user contacting the bot            |
+|name|VARCHAR| |
+|contacts|VARCHAR| 
+
+
 
 
 # Volunteers - and - Adopters
