@@ -25,15 +25,33 @@ table **pets**
     * in the future  when the pet is on trial;
     * in the past when the pet is successfully adopted 
 
-## @Entity Adopter
-@MappedSuperClass
-Таблица животных
+## @Entity AbstractAdopter
+прото-сущность для адоптера.
+<br>Исходя из того, что адоптеры для каждого из видов домашних животных хранятся
+в отдельной таблицы, в нашем проекте есть таблицы **cat_adopters** и **dog_adopters** 
 
 | Name  | Type | Description | 
 |-------|------|-------------|
-|  chat_id   |BIGINT| Adopters are identified by their telegram chat id which is unique and persistent for a user contacting the bot            |
+|  chat_id   |BIGINT| Adopters are **identified by** their **telegram chat id** which is unique and persistent for a user contacting the bot            |
 |name|VARCHAR| |
 |contacts|VARCHAR| 
+
+
+### @Entity CatAdopter 
+    extends AbstractAdopter
+table **cat_adopters**
+Таблица адоптеров котов. 
+<br> Сущность не содержит дополнительных полей к имеющимся в сущности AbstractAdopter.
+
+
+## table **cats_cat_adopters** 
+Таблица котов и их адоптеров. 
+<br>Не предполагает наличие @Entity (?скорее всего)
+
+| Name  | Type | Description | 
+|-------|------|-------------|
+| cat_id   |BIGINT|  PRIMARY KEY : одно животное может быть только у одного адоптера            |
+| cat_adopter_id|BIGINT| NOT NULL|
 
 
 
