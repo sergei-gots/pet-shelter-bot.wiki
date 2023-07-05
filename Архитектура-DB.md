@@ -25,7 +25,7 @@ table **pets**
     * in the future  when the pet is on trial;
     * in the past when the pet is successfully adopted 
 
-## @Entity AbstractAdopter
+## @MappedSuperClass AbstractAdopter
 прото-сущность для адоптера.
 <br>Исходя из того, что адоптеры для каждого из видов домашних животных хранятся
 в отдельной таблицы, в нашем проекте есть таблицы **cat_adopters** и **dog_adopters** 
