@@ -20,8 +20,8 @@ table **pets**
 
 | Name  | Type | Description | 
 |-------|------|-------------|
-|  id   |BIGINT|             |
-|species|TINYINT| enum {CAT, DOG}|
+|  id   |BIGINT|            |
+|species|TINYINT| enum {CAT, DOG} NOT NULL|
 |name|VARCHAR| |
 |avatar|BLOB|a small size image
 |disabled|BOOLEAN| true if the pet is with some kind of disabilities|
