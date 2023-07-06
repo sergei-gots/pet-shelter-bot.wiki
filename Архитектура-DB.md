@@ -15,6 +15,17 @@
 
 # Таблицы и Отношения
 
+## @Entity UserMessage
+table **user_messages**
+Таблица сообщений пользователю
+
+| Name  | Type | Description | 
+|-------|--------|-------------|
+|  id   |BIGINT  | PRIMARY_KEY |
+| key   |VARCHAR | //О чем сообщение ключ сообщения (особо актуален при мультиязыковой поддержке)|   
+| message|CLOB |текст сообщения может быть большим|
+
+
 
 
 ## @Entity Shelter
