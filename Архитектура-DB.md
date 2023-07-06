@@ -10,8 +10,9 @@
 
 ## Справочные материалы
 
-[Liquibase type mapping](https://dba-presents.com/liquibase/216-liquibase-3-6-x-data-types-mapping-table)
-[storing images in postgresql](https://stackoverflow.com/questions/54500/storing-images-in-postgresql)
+- [Liquibase type mapping](https://dba-presents.com/liquibase/216-liquibase-3-6-x-data-types-mapping-table)
+- [storing images in postgresql](https://stackoverflow.com/questions/54500/storing-images-in-postgresql)
+- [CLOB data type](https://www.tutorialspoint.com/what-is-jdbc-clob-data-type-how-to-store-and-read-data-from-it)
 
 # Таблицы и Отношения
 
