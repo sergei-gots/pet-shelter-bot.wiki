@@ -26,8 +26,8 @@ __pageable__
 @ApiResponse(
     description="Список всех адоптеров в **системе**, для которых нет животных на испытательном периоде."
 )
-@Parameter(description="номер страницы") int page
-@Parameter(description="количество записей на странице") int size
+@RequestParameter(description="номер страницы") int page
+@RequestParameter(description="количество записей на странице") int size
 ```
 
 
