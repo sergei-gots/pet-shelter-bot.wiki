@@ -79,6 +79,7 @@ __pageable__
 )
 @Parameter(description="идентификатор кота"))  long catId
 ```
+<br><br>
 
 ## /cat-shelter/reports
 ## /dog-shelter/reports
@@ -86,8 +87,8 @@ API консоли по работе с ежедневными отчётами 
 
 
 
-### /cat-shelter/reports/all
-### /dog-shelter/reports/all
+### GET /cat-shelter/reports/all
+### GET /dog-shelter/reports/all
 
 __pageable__
 ```java
@@ -98,8 +99,8 @@ __pageable__
 @Parameter(description="количество записей на странице") int size
 ```
 
-### /cat-shelter/reports/to-review
-### /dog-shelter/reports/to-review
+### GET /cat-shelter/reports/to-review
+### GET /dog-shelter/reports/to-review
 __pageable__
 ```java
 @ApiResponse(
@@ -109,8 +110,8 @@ __pageable__
 @Parameter(description="количество записей на странице") int size
 ```
 
-### /cat-shelter/reports/{pet_id}
-### /dog-shelter/reports/{pet_id}
+### GET /cat-shelter/reports/{pet_id}
+### GET /dog-shelter/reports/{pet_id}
 
 ```java
 @ApiResponse(
@@ -119,8 +120,8 @@ __pageable__
 @Parameter(description="идентификатор животного"))  Long petId
 ```
 
-### /cat-shelter/overdue-reports/
-### /dog-shelter/overdue-reports/
+### GET /cat-shelter/overdue-reports/
+### GET /dog-shelter/overdue-reports/
 ```java
 @ApiResponse(
     description="Возвращает животных на пробном периоде адоптации, 
@@ -128,8 +129,8 @@ __pageable__
 )
 ```
 
-### /cat-shelter/reports/
-### /dog-shelter/reports/
+### PUT /cat-shelter/reports/
+### PUT /dog-shelter/reports/
 ```java
 @PutMapping
 @ApiResponse(
@@ -142,8 +143,8 @@ __pageable__
 ```
 
 
-### /cat-shelter/volunteers/
-### /dog-shelter/volunteers/
+### GET /cat-shelter/volunteers/
+### GET /dog-shelter/volunteers/
 ```java
 @GetMapping
 @ApiResponse(
@@ -152,8 +153,8 @@ __pageable__
 )
 ```
 
-### /cat-shelter/volunteers/
-### /dog-shelter/volunteers/
+### POST /cat-shelter/volunteers/
+### POST /dog-shelter/volunteers/
 ```java
 @PostMapping
 @ApiResponse(
@@ -162,8 +163,8 @@ __pageable__
 )
 ```
 
-### /cat-shelter/volunteers/
-### /dog-shelter/volunteers/
+### DELETE /cat-shelter/volunteers/
+### DELETE /dog-shelter/volunteers/
 ```java
 @DeleteMapping
 @ApiResponse(
