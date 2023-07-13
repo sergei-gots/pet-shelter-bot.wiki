@@ -17,56 +17,63 @@ API обеспечивает бизнес-логику, которая соот�
 
 Комментарии (документация) оформляется через OpenAPI-аннотации
 
-## /cats и /dogs 
+
+## @RequestMapping: /cat-shelter, /dog-shelter, /pet
 
 
-### POST /add
+### POST /cat-shelter/add
+### POST /dog-shelter/add
 ```java
 @ApiResponse(
-    description="Добавляет кота в БД. Показывает сохраненные значения из БД и сообщает,
-        что данные о коте сохранены или не сохранены."
+    description="Добавляет кота в кошачий шелтер/собаку в собачий шелтер. Показывает сохраненные значения из БД и сообщает,
+        что данные о животном сохранены или не сохранены."
 )
-@Parameter(description="Кот") Cat cat
+@Parameter(description="Животное к добавлению") Pet pet
 ```
 
-### GET /list
+### GET /cat-shelter/list
+### GET /dog-shelter/list
 __pageable__
 ```java
 @ApiResponse(
     description="Распечатывает страницу из списка всех котов, то есть как находящихся в приюте, 
-        так и адоптируемых или находящихся в адоптации"
+        так и адоптируемых или находящихся в адоптации. Поиск в методах осуществляется по shelter_id"
 )
+
 @Parameter(description="номер страницы") int page
 @Parameter(description="количество записей на странице") int size
 ```
 
-### PUT /setAdopter
+### PUT /pet/setAdopter
 ```java
 @ApiResponse(
-    description="Назначение кота адоптеру: 
-    устанавливается значение полей кота Cats.adopter и Cats.adoptaitionDate"
+    description="Назначение животному адоптера: 
+    устанавливается значение полей кота Pet.adopter и Pet.adoptaitionDate"
 )
-@Parameter(description="идентификатор кота"))  long catId
-@Parameter(description="идентификатор чата адоптера"") long adopterChatId
+@Parameter(description="идентификатор животного"))  Long petId
+@Parameter(description="идентификатор чата адоптера"") Long adopterChatId
 ```
 
-### PUT /prolongTrial14
+### PUT /pet/prolongTrial14
 ```java
 @ApiResponse(
     description="Продлевает пробный период адоптации  на 14 дней"
 )
-@Parameter(description="идентификатор кота"))  long catId
+@Parameter(description="идентификатор животного"))  long pet_Id
 ```
 
-### PUT /prolongTrial30
+
+### PUT /pet/prolongTrial30
 ```java
 @ApiResponse(
     description="Продлевает пробный период адоптации  на 30 дней"
 )
-@Parameter(description="идентификатор кота"))  long catId
+@Parameter(description="идентификатор животного"))  long petId
 ```
 
-### PUT /cancelTrial
+
+
+### PUT /pet/cancelTrial
 ```java
 @ApiResponse(
     description="Отменяет пробный период: это значит, что пробный период не пройден,
@@ -74,38 +81,48 @@ __pageable__
 )
 @Parameter(description="идентификатор кота"))  long catId
 ```
-## /reports
+
+## /cat-shelter/reports
+## /dog-shelter/reports
 API консоли по работе с ежедневными отчётами адоптеров
 
-### /all
+
+
+### /cat-shelter/reports/all
+### /dog-shelter/reports/all
+
 __pageable__
 ```java
 @ApiResponse(
-    description="Распечатывает все имеющиеся в базе данных отчёты пользователей."
+    description="Распечатывает все имеющиеся в базе данных отчёты пользователей, сортированные по дате."
 )
 @Parameter(description="номер страницы") int page
 @Parameter(description="количество записей на странице") int size
 ```
 
-### /today
+### /cat-shelter/reports/to-review
+### /dog-shelter/reports/to-review
 __pageable__
 ```java
 @ApiResponse(
-    description="Распечатывает все отчёты пользователей, полученные сегодня до 21:00 местного времени."
+    description="Распечатывает все отчёты пользователей, требующие проверки."
 )
 @Parameter(description="номер страницы") int page
 @Parameter(description="количество записей на странице") int size
 ```
 
-### /cat
+### /cat-shelter/reports/{pet_id}
+### /dog-shelter/reports/{pet_id}
+
 ```java
 @ApiResponse(
-    description="Распечатывает в хронологическом порядке все отчёты по конкретному коту"
+    description="Распечатывает в хронологическом порядке все отчёты по конкретному животному"
 )
-@Parameter(description="идентификатор кота"))  long catId
+@Parameter(description="идентификатор животного"))  Long petId
 ```
 
-### /missed
+### /cat-shelter/overdue-reports/
+### /dog-shelter/overdue-reports/
 ```java
 @ApiResponse(
     description="Возвращает животных на пробном периоде адоптации, 
@@ -113,16 +130,49 @@ __pageable__
 )
 ```
 
-### /tips
+### /cat-shelter/reports/
+### /dog-shelter/reports/
 ```java
+@PutMapping
 @ApiResponse(
-    description="Посылает пользователю обратную связь по заполнению отчёта в стандартной форме,
-        если отчёт сформирован ненадлежащим образом"
+    description="Обновляет страницу отчётов в базе данных. Предполагается, что
+посылаемые отчёты могут иметь обновление в полях Report.checked и Report.approved. 
+При этом если approved == false, то пользователю отсылается сообщение с рекомендацией
+заполнять отчёты более полно"
 )
-@Parameter(description="идентификатор чата адоптера"") long adopterChatId
+@RequestBody(description="список верифицированных отчётов") Collection <Reports> reportsPage
 ```
 
 
+### /cat-shelter/volunteers/
+### /dog-shelter/volunteers/
+```java
+@GetMapping
+@ApiResponse(
+    description="Возвращает список всех волонтёров шелтера"
+    @RequestBody(description="волонтёр к добавлению") Volunteer volunteer
+)
+```
+
+### /cat-shelter/volunteers/
+### /dog-shelter/volunteers/
+```java
+@PostMapping
+@ApiResponse(
+    description="Добавляет волонтёра в список волонтёров шелтера"
+@RequestBody(description="список верифицированных отчётов") Collection <Reports>
+)
+```
+
+### /cat-shelter/volunteers/
+### /dog-shelter/volunteers/
+```java
+@DeleteMapping
+@ApiResponse(
+    description="Удаляет волонтёра из списка волонтёров шелтера"
+@Parameter(description="идентификатор волонтёра"))  Long chatId
+)
+```
 
 
 
