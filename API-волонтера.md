@@ -29,8 +29,8 @@ API обеспечивает бизнес-логику, которая соот�
 @Parameter(description="Животное к добавлению") Pet pet
 ```
 
-### GET /cat-shelter/list
-### GET /dog-shelter/list
+### GET /cat-shelter/pets
+### GET /dog-shelter/pets
 __pageable__
 ```java
 @ApiResponse(
@@ -46,7 +46,7 @@ __pageable__
 ```java
 @ApiResponse(
     description="Назначение животному адоптера: 
-    устанавливается значение полей кота Pet.adopter и Pet.adoptaitionDate"
+    устанавливается значение полей животного Pet.adopter и дата утверждения адоптации Pet.adoptaitionDate"
 )
 @Parameter(description="идентификатор животного"))  Long petId
 @Parameter(description="идентификатор чата адоптера"") Long adopterChatId
